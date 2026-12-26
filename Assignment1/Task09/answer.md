@@ -55,14 +55,16 @@ case C: cache 99.0%, memory 99.99% -> 2.090 ns
 
 Case A's SSD misses dominate the average because an SSD access (100,000 ns) is much slower than cache or RAM. Under case A's hit ratios, increasing the cache hit ratio by 1 percentage point reduces the expected time by approximately 10.98 ns. Increasing the memory hit ratio by 0.1 percentage point reduces it by approximately 9.99 ns. Thus, for these parameters, the cache improvement is slightly more valuable. Cases B and C show that improving both hit ratios sharply lowers average access time.
 
-## 6. Alternative: interrupt-driven copy versus DMA for 2 GiB
+## 6. Alternative: interrupt-driven copy versus DMA for a 2 GB recording
 
-Assume 2 GiB = 2,147,483,648 bytes and one interrupt per 4-byte word.
+The question says 2 GB. Using decimal units (1 GB = 1,000,000,000 bytes):
 
-- Number of interrupts = 2,147,483,648 / 4 = **536,870,912**.
-- CPU time = 536,870,912 × 2 µs = **1,073.741824 seconds**, about 17.9 minutes of CPU service time.
+- Number of 4-byte words and interrupts = 2,000,000,000 / 4 = **500,000,000 interrupts**.
+- CPU time = 500,000,000 × 2 µs = **1,000 seconds**, or 16 minutes 40 seconds of CPU service time.
 
-This is an impractical interrupt load for a CCTV stream. DMA instead uses a small number of block-completion interrupts. Both approaches need memory buffers: interrupt-driven transfer needs a destination buffer and per-word servicing; DMA needs DMA-capable ring/double buffers and descriptors, with alignment and cache-coherency handled by the driver. DMA uses more efficient block transfers and leaves the CPU available for analytics and control.
+If the intended size is 2 GiB (binary units), the values are 536,870,912 interrupts and 1,073.741824 seconds (about 17.9 minutes). Either interpretation produces an impractical interrupt load for a CCTV stream.
+
+DMA instead uses a small number of block-completion interrupts. Both approaches need memory buffers: interrupt-driven transfer needs a destination buffer and per-word servicing; DMA needs DMA-capable ring/double buffers and descriptors, with alignment and cache-coherency handled by the driver. DMA uses more efficient block transfers and leaves the CPU available for analytics and control.
 
 ## Conclusion
 
