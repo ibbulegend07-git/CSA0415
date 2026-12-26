@@ -1,0 +1,11 @@
+Environment: Debian GNU/Linux 13 (trixie), x86-64, Linux 6.18.64, GCC 14.2.0
+Compile: gcc -std=c11 -Wall -Wextra -O2 task5.c -o task5
+
+$ ./task5 64
+lines 5, bytes 69, read() calls 3 (buffer 64 bytes)
+$ ./task5 8
+lines 5, bytes 69, read() calls 10 (buffer 8 bytes)
+$ ./task5 4096
+lines 5, bytes 69, read() calls 2 (buffer 4096 bytes)
+
+These are program-reported read() calls, including the final EOF read. strace was not installed; these are not strace totals.
