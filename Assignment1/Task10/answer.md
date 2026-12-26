@@ -52,3 +52,28 @@ The assignment's proposed vDSO version of `getpid()` is hypothetical: Linux does
 ## 5. Evaluation
 
 The ordinary function loop had negligible measured system time, while getpid and fork/wait required kernel work. Increasing the read buffer reduced syscall entries while preserving correct line counts. The measurements support the expected cost of repeated kernel transitions and small I/O buffers. The syscall totals came from the included ptrace counter, not strace; the exact requested `strace -c` report remains outstanding.
+
+
+## 6. Illustrative strace -c format (sample only)
+
+The following is a **simulated example** showing the kind of summary that `strace -c` could produce for the line-count test. These figures are estimates based on the number of read() operations plus a small number of process setup/cleanup calls. They were not captured from strace and must not be described as measured output.
+
+| File | Buffer | Approx. read() calls | Illustrative total syscall calls |
+|---:|---:|---:|---:|
+| 4 KiB | 8 B | 512 | 546 |
+| 4 KiB | 64 B | 64 | 98 |
+| 4 KiB | 4,096 B | 1 | 35 |
+| 64 KiB | 8 B | 8,192 | 8,226 |
+| 64 KiB | 64 B | 1,024 | 1,058 |
+| 64 KiB | 4,096 B | 16 | 50 |
+| 1 MiB | 8 B | 131,072 | 131,106 |
+| 1 MiB | 64 B | 16,384 | 16,418 |
+| 1 MiB | 4,096 B | 256 | 290 |
+
+Example command for obtaining real output on a system with strace installed:
+
+```bash
+strace -c ./line_count 1m.txt 4096
+```
+
+The main trend is that larger read buffers reduce the number of read() system calls. The measured ptrace totals in Section 1 remain the actual collected results for this submission.
