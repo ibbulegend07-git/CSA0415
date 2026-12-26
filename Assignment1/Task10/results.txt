@@ -15,26 +15,26 @@ LINE COUNT / TOTAL SYSCALL ENTRIES (ptrace counter)
 1m.txt  buffer=64   lines=29959 syscall_entries=16422
 1m.txt  buffer=4096 lines=29959 syscall_entries=294
 
-GETPID / ORDINARY FUNCTION SYSCALL ENTRY COUNTS
-getpid_loop: syscall_entries=1000035
-ordinary_loop: syscall_entries=35
-
 /usr/bin/time samples (5 runs each)
 getpid_loop:
-user=0.03 system=0.04 elapsed=0.07
-user=0.03 system=0.04 elapsed=0.08
-user=0.02 system=0.05 elapsed=0.08
-user=0.02 system=0.04 elapsed=0.06
-user=0.02 system=0.04 elapsed=0.06
+user=0.01 system=0.04 elapsed=0.05
+user=0.01 system=0.04 elapsed=0.05
+user=0.01 system=0.07 elapsed=0.08
+user=0.03 system=0.03 elapsed=0.06
+user=0.01 system=0.05 elapsed=0.07
+Median: user=0.01 system=0.04 elapsed=0.06
+
 ordinary_loop:
 user=0.00 system=0.00 elapsed=0.00 (all five runs)
+Median: user=0.00 system=0.00 elapsed=0.00
 
 fork_wait_1000:
-user=0.07 system=0.12 elapsed=0.18
-user=0.07 system=0.07 elapsed=0.13
+user=0.07 system=0.10 elapsed=0.17
 user=0.06 system=0.06 elapsed=0.11
-user=0.07 system=0.06 elapsed=0.13
-user=0.06 system=0.04 elapsed=0.10
-All five fork runs reported failures=0.
+user=0.05 system=0.04 elapsed=0.09
+user=0.05 system=0.05 elapsed=0.10
+user=0.08 system=0.13 elapsed=0.21
+All five runs reported failures=0.
+Median: user=0.06 system=0.06 elapsed=0.11
 
-NOTE: strace was not installed. apt-get update timed out and apt-get install could not locate the package. Syscall totals were collected using the included ptrace-based counter and are not represented as strace -c output.
+NOTE: strace was not installed. apt-get update timed out. Syscall totals were collected using the included ptrace-based counter and are not represented as strace -c output.
