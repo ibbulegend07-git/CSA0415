@@ -1,0 +1,40 @@
+CSA04 Task 10 – Linux execution results
+Environment: Debian GNU/Linux 13 (trixie), x86_64
+Kernel: Linux 6.18.64
+Compiler: GCC 14.2.0 (Debian 14.2.0-19)
+Flags: -std=c11 -Wall -Wextra -O2
+
+LINE COUNT / TOTAL SYSCALL ENTRIES (ptrace counter)
+4k.txt  buffer=8    lines=117   syscall_entries=550
+4k.txt  buffer=64   lines=117   syscall_entries=102
+4k.txt  buffer=4096 lines=117   syscall_entries=39
+64k.txt buffer=8    lines=1872  syscall_entries=8230
+64k.txt buffer=64   lines=1872  syscall_entries=1062
+64k.txt buffer=4096 lines=1872  syscall_entries=54
+1m.txt  buffer=8    lines=29959 syscall_entries=131110
+1m.txt  buffer=64   lines=29959 syscall_entries=16422
+1m.txt  buffer=4096 lines=29959 syscall_entries=294
+
+GETPID / ORDINARY FUNCTION SYSCALL ENTRY COUNTS
+getpid_loop: syscall_entries=1000035
+ordinary_loop: syscall_entries=35
+
+/usr/bin/time samples (5 runs each)
+getpid_loop:
+user=0.03 system=0.04 elapsed=0.07
+user=0.03 system=0.04 elapsed=0.08
+user=0.02 system=0.05 elapsed=0.08
+user=0.02 system=0.04 elapsed=0.06
+user=0.02 system=0.04 elapsed=0.06
+ordinary_loop:
+user=0.00 system=0.00 elapsed=0.00 (all five runs)
+
+fork_wait_1000:
+user=0.07 system=0.12 elapsed=0.18
+user=0.07 system=0.07 elapsed=0.13
+user=0.06 system=0.06 elapsed=0.11
+user=0.07 system=0.06 elapsed=0.13
+user=0.06 system=0.04 elapsed=0.10
+All five fork runs reported failures=0.
+
+NOTE: strace was not installed. apt-get update timed out and apt-get install could not locate the package. Syscall totals were collected using the included ptrace-based counter and are not represented as strace -c output.
