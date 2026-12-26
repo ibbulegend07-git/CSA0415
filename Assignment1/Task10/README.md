@@ -6,6 +6,13 @@ Programs:
 - `ordinary_loop.c`: calls an ordinary C function one million times.
 - `fork_wait_1000.c`: creates and waits for 1,000 child processes.
 
+Generate the reproducible test files and build the programs:
+
+```bash
+chmod +x generate_test_files.sh
+./generate_test_files.sh
+```
+
 Build and run:
 
 ```bash
