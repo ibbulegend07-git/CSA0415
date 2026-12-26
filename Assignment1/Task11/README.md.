@@ -1,0 +1,23 @@
+# Task 11 – Operating-System Recommendation
+
+This folder contains the answer and supporting evidence for Task 11 of Assignment 1.
+
+## Topics Covered
+
+- Operating-system requirements for different environments.
+- Operating-system types and structures.
+- Operating-system services.
+- Process and memory management.
+- I/O management.
+- Security and protection mechanisms.
+- Risks and limitations of operating-system choices.
+- Scaling the design to five metro lines.
+- Comparison and justification of suitable operating systems.
+
+## Files
+
+Design diagrams, comparison tables, written answers and supporting screenshots will be added to this folder.
+
+## Result
+
+The task evaluates and recommends suitable operating systems for different parts of a Smart Metro Rail Network.
