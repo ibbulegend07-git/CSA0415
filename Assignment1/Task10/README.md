@@ -5,7 +5,9 @@
 - `getpid_loop.c` – calls `getpid()` one million times.
 - `ordinary_loop.c` – calls an ordinary C function one million times.
 - `fork_wait_1000.c` – creates and waits for 1,000 child processes.
-- `syscall_count.c` – ptrace-based syscall-entry counter used because strace was not installed.
+- `syscall_count.c` – ptrace-based syscall-entry counter used because strace was unavailable.
+- `results.txt` – measured results from the Linux environment.
+- `terminal_output.txt` – captured terminal output from the compiled programs.
 
 ## Build
 
@@ -26,4 +28,4 @@ gcc -std=c11 -Wall -Wextra -O2 syscall_count.c -o syscall_count
 /usr/bin/time -f 'user=%U system=%S elapsed=%e' ./fork_wait_1000
 ```
 
-Measured outputs and tables are in `answer.md` and `results.txt`. The syscall counts are from the included ptrace counter, not strace. The exact `strace -c` output remains unavailable because strace could not be installed in the execution environment.
+Measured tables are in `answer.md` and `results.txt`. The syscall totals are from the included ptrace counter, not `strace -c`. The exact strace report remains outstanding because strace could not be installed in the execution environment.
