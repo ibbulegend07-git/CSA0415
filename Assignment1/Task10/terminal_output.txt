@@ -1,0 +1,5 @@
+Linux terminal output from the compiled programs.
+Line-count syscall-entry totals are recorded in results.txt.
+getpid_loop: getpid calls=1000000; ptrace counter total syscall_entries=1000035.
+ordinary_loop: ordinary calls=1000000; ptrace counter total syscall_entries=35.
+fork_wait_1000: created and waited for 1000 children; failures=0.
