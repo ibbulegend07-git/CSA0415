@@ -3,7 +3,8 @@
 
 **Name:** Mohammed Ibrahim F  
 **Register Number:** 1911260134  
-**Course:** CSA04 – Operating Systems
+**Course:** CSA04 – Operating Systems  
+**Assignment repository:** https://github.com/ibbulegend07-git/CSA0415/tree/main/Assignment1
 
 ### Assignment Tasks
 - Task 01 – Requirements of Computing Environments
@@ -19,13 +20,23 @@
 - Task 11 – Operating-System Recommendation
 - Task 12 – Design Challenge
 
-### Environment
-Compiler: To be specified  
-Linux Distribution: To be specified  
-Version: To be specified  
+### Verified execution environment
+- Compiler: GCC 14.2.0 (Debian 14.2.0-19)
+- Operating system: Debian GNU/Linux 13 (trixie), x86-64
+- Kernel: Linux 6.18.64
+- Compiler flags used: `-std=c11 -Wall -Wextra -O2`
+- Note: `strace` was not installed in the available environment. Task 10 records this limitation and does not invent syscall counts.
 
 ### Folder Structure
-Each task has a separate folder containing its answers, source files, outputs and screenshots.
+Each task folder contains its answer and, where applicable, source code, build instructions and observed outputs. Task 10 includes a measurement note identifying the missing strace evidence.
 
 ### Compilation and Execution
-Exact compilation and execution commands will be documented inside the respective task folders.
+Run the exact commands in each task's README. For example, Task 9:
+
+```bash
+cd Assignment1/Task09
+gcc -std=c11 -Wall -Wextra -O2 avg_access.c -o avg_access
+./avg_access
+```
+
+Task 10 source programs and commands are documented in `Task10/README.md`.
