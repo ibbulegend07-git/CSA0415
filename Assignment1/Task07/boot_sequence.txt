@@ -1,0 +1,7 @@
+Power on
+  -> BIOS/UEFI firmware initializes hardware and selects boot device
+  -> Boot loader loads Linux kernel and initramfs
+  -> Kernel initializes CPU, memory, drivers and mounts root filesystem
+  -> Kernel starts PID 1 (systemd on this Debian system)
+  -> systemd starts services and configures networking
+  -> Metro control-room services become available
