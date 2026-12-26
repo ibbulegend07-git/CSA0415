@@ -1,0 +1,30 @@
+Environment:
+Debian GNU/Linux 13 (trixie), x86-64
+Linux kernel 6.18.64
+GCC 14.2.0
+Compile flags: -std=c11 -Wall -Wextra -O2
+
+Line-count tests:
+4k.txt buffer=8 lines=117
+4k.txt buffer=64 lines=117
+4k.txt buffer=4096 lines=117
+64k.txt buffer=8 lines=1872
+64k.txt buffer=64 lines=1872
+64k.txt buffer=4096 lines=1872
+1m.txt buffer=8 lines=29959
+1m.txt buffer=64 lines=29959
+1m.txt buffer=4096 lines=29959
+
+Separate timing runs:
+getpid calls=1000000 checksum=1707000000
+user=0.02 s system=0.06 s elapsed=0.08 s
+
+ordinary calls=1000000 checksum=500000
+user=0.00 s system=0.00 s elapsed=0.00 s
+
+fork/wait:
+created and waited for 1000 children; failures=0
+user=0.08 s system=0.09 s elapsed=0.17 s
+
+Limitation:
+strace was not installed in the execution environment. No strace -c syscall count was captured or inferred.
