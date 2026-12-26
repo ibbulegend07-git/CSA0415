@@ -1,22 +1,11 @@
-# Task 09 – Memory Hierarchy and I/O
+# Task 09 – Memory Hierarchy and I/O Systems
 
-This folder contains the answer and supporting evidence for Task 9 of Assignment 1.
+- `avg_access.c` completes and runs the required three-level average-access-time calculation.
+- `answer.md` contains the memory hierarchy, data-placement plan, I/O comparison, caching analysis and 2 GiB interrupt-versus-DMA calculation.
 
-## Topics Covered
+Build and run:
 
-- Memory hierarchy: Registers, Cache, RAM, SSD, HDD and Network Storage.
-- Placement of timetable, CCTV, smart-card and brake-sensor data.
-- Programmed I/O, Interrupt-driven I/O and DMA.
-- Cache memory and cache-hit ratio.
-- Average memory access time calculation.
-- Comparison of memory access times.
-- Interrupt overhead and data transfer.
-- Buffering techniques.
-
-## Files
-
-Source code, calculations, outputs and screenshots for Task 9 will be added to this folder.
-
-## Result
-
-The task evaluates how memory hierarchy, caching and I/O techniques affect the performance and reliability of a Smart Metro Rail Network.
+```bash
+gcc -std=c11 -Wall -Wextra -O2 avg_access.c -o avg_access
+./avg_access
+```
