@@ -1,5 +1,25 @@
-Linux terminal output from the compiled programs.
-Line-count syscall-entry totals are recorded in results.txt.
-getpid_loop: getpid calls=1000000; ptrace counter total syscall_entries=1000035.
-ordinary_loop: ordinary calls=1000000; ptrace counter total syscall_entries=35.
-fork_wait_1000: created and waited for 1000 children; failures=0.
+$ gcc -std=c11 -Wall -Wextra -O2 line_count.c -o line_count
+$ gcc -std=c11 -Wall -Wextra -O2 getpid_loop.c -o getpid_loop
+$ gcc -std=c11 -Wall -Wextra -O2 ordinary_loop.c -o ordinary_loop
+$ gcc -std=c11 -Wall -Wextra -O2 fork_wait_1000.c -o fork_wait_1000
+
+Line-count tests; syscall-entry totals from ./syscall_count ./line_count FILE BUFFER
+4k.txt, buffer=8:    lines=117,   syscall_entries=550
+4k.txt, buffer=64:   lines=117,   syscall_entries=102
+4k.txt, buffer=4096: lines=117,   syscall_entries=39
+64k.txt, buffer=8:    lines=1872,  syscall_entries=8230
+64k.txt, buffer=64:   lines=1872,  syscall_entries=1062
+64k.txt, buffer=4096: lines=1872,  syscall_entries=54
+1m.txt, buffer=8:    lines=29959, syscall_entries=131110
+1m.txt, buffer=64:   lines=29959, syscall_entries=16422
+1m.txt, buffer=4096: lines=29959, syscall_entries=294
+
+$ ./getpid_loop
+getpid calls=1000000 checksum=21855000000
+$ ./ordinary_loop
+ordinary calls=1000000 checksum=500000
+$ ./fork_wait_1000
+created and waited for 1000 children; failures=0
+
+Five /usr/bin/time runs are recorded in results.txt.
+Note: strace was unavailable. The ptrace syscall counter was used only for the line-count cases; tracing one million getpid calls exceeded the available run-time budget.
