@@ -9,10 +9,8 @@ static int copy_count(const char *src, const char *dst,
                       size_t bufsize, long *reads) {
     int in = open(src, O_RDONLY);
     if (in < 0) { perror("open input"); return -1; }
-
     int out = open(dst, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (out < 0) { perror("open output"); close(in); return -1; }
-
     char *buf = malloc(bufsize);
     if (!buf) { perror("malloc"); close(in); close(out); return -1; }
 
@@ -25,7 +23,6 @@ static int copy_count(const char *src, const char *dst,
             perror("read"); free(buf); close(in); close(out); return -1;
         }
         if (n == 0) break;
-
         ssize_t off = 0;
         while (off < n) {
             ssize_t w = write(out, buf + off, (size_t)(n - off));
@@ -36,7 +33,6 @@ static int copy_count(const char *src, const char *dst,
             off += w;
         }
     }
-
     free(buf);
     close(in);
     close(out);
@@ -46,7 +42,6 @@ static int copy_count(const char *src, const char *dst,
 int main(void) {
     const char *src = "input.bin";
     const size_t sizes[] = {1, 512, 4096};
-
     for (size_t i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
         char dst[64];
         long reads = 0;
