@@ -71,3 +71,7 @@ Five runs were recorded. Median creation-plus-wait/join time: 0.061767 s for 1,0
 - The assignment sheet specifies the repository name `CSA04-1911260134-Assignment1`. This work is currently in the existing subject repository `CSA0415`; confirm with faculty or rename/create the required repository before final submission.
 
 The original Smart Metro Rail assignment in `Assignment1/` was not changed.
+
+
+## Verified practical evidence
+Debian 13 WSL2 execution completed on 28 December 2026. GCC 14.2.0 and strace 6.13 were used. See `REPORT.md` and the `evidence/` folder for the measured copy counts, syscall summary, source hashes and process exit statuses. The full detailed trace and terminal screenshots are included in the submitted evidence bundle.
