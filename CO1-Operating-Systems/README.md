@@ -18,6 +18,7 @@
 - [Task 7 – fork/stdio flush demonstration](src/flush_demo.c)
 - [Task 10 – process/thread benchmark](src/proc_thread_bench.c)
 - [Execution evidence](evidence/README.md)
+- [strace analysis (illustrative, not an executed trace)](STRACE_ANALYSIS.md)
 
 ## Linux environment used for the recorded sandbox tests
 
