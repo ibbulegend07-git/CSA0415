@@ -19,12 +19,12 @@ static int copy_count(const char *src, const char *dst,
     *reads = 0;
     for (;;) {
         ssize_t n = read(in, buf, bufsize);
+        (*reads)++; /* includes the final read() that returns EOF */
         if (n < 0) {
             if (errno == EINTR) continue;
             perror("read"); free(buf); close(in); close(out); return -1;
         }
         if (n == 0) break;
-        (*reads)++;
 
         ssize_t off = 0;
         while (off < n) {
