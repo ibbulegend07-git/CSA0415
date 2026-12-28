@@ -1,0 +1,25 @@
+Debian GNU/Linux 13 (trixie), WSL2
+GCC 14.2.0
+strace 6.13
+Input file: 10001 bytes
+
+$ strace -c -e trace=read,write ./copy
+buffer     1 bytes: 10001 read() calls
+buffer   512 bytes:    20 read() calls
+buffer  4096 bytes:     3 read() calls
+
+Interactive terminal:
+write 10027 calls, 0 errors
+read  10028 calls, 0 errors
+total 20055 calls
+
+Redirected stdout:
+write 10025 calls
+read  10028 calls
+total 20053 calls
+
+Detailed trace:
+openat 8
+close 8
+read 10028 (10024 data + 3 EOF + 1 loader ELF-header read)
+write 10027 (10024 file-data + 3 stdout)
