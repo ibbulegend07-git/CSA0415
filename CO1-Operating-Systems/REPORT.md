@@ -76,7 +76,7 @@ Use `strace -e trace=openat,read,write,close ./program` to inspect file-related 
 
 A system call costs more than an ordinary function call because it crosses the user/kernel privilege boundary, validates arguments and permissions, may switch execution context, and may wait for a device or filesystem. Cost depends on CPU, kernel, cache state and I/O device.
 
-The included C program copies a 10,001-byte file using 1-, 512- and 4096-byte buffers. Expected read-call counts are 10,001, 21 and 4. A 4096-byte buffer is a practical starting point because it sharply reduces read calls with a small memory cost. For hospital backups, benchmark larger sizes such as 64 KiB and 1 MiB too.
+The included C program copies a 10,000-byte file using 1-, 512- and 4096-byte buffers. Expected read-call counts are 10,001, 21 and 4. A 4096-byte buffer is a practical starting point because it sharply reduces read calls with a small memory cost. For hospital backups, benchmark larger sizes such as 64 KiB and 1 MiB too.
 
 **Alternative – mmap():** mmap() maps file pages into a process's virtual address space. It can avoid explicit read() calls for each refill and may reduce copying. Mapping/unmapping still require system calls and page faults occur on first access. It is not automatically faster; benchmark the target workload.
 
@@ -117,9 +117,9 @@ Programmed I/O makes the CPU repeatedly move data and suits small/simple transfe
 
 ## Task 10 – Measure and Compare
 
-Measurements must be collected on the Linux machine used for the assignment because kernel version, CPU, storage, compiler and background load affect results. Expected read-call counts for a 10,001-byte file are 10,001, 21 and 4 for 1-, 512- and 4096-byte buffers.
+Measurements below were collected in the available Debian Linux sandbox, not on the student's personal device. Kernel, CPU, storage, cache state and background load affect results. The 10,000-byte test produced 10,001, 21 and 4 read() calls for 1-, 512- and 4096-byte buffers, counting the final EOF read. The 64 MiB copy test (three runs) had median elapsed times of 0.042986 s (4 KiB), 0.023841 s (64 KiB) and 0.016385 s (1 MiB). The file was page-cached, so these are not cold-disk results.
 
-Do not insert fabricated timings. Record at least three runs, report the median, and note Linux distribution, kernel, CPU and compiler versions. The expected trend is that larger copy buffers reduce syscall count. Thread creation generally uses less memory than process creation because threads share an address space, while processes offer stronger isolation.
+Five runs of the 1,000-item benchmark gave median times of 0.061767 s for processes and 0.049574 s for threads; observed ranges overlapped and varied with shared-host scheduling. The benchmark command's maximum RSS ranged from 8,448 to 8,704 KiB; this is not the sum of all child-process memory. Threads share an address space, while processes have separate address spaces and stronger fault isolation.
 
 **Alternative – threads instead of processes:** Threads share code, data and open resources, needing a stack and thread-control data rather than a separate full address space. Processes have separate virtual address spaces, although fork() commonly uses copy-on-write. Therefore, 1,000 threads usually use less memory and may be faster to create, but shared-memory synchronisation and weaker fault isolation are trade-offs. Measure both on the same host and workload.
 
@@ -163,3 +163,45 @@ A smart hospital should not force every device to use the same operating-system 
 4. POSIX specifications for process creation, file I/O and threads.
 
 **Academic integrity note:** This report is a worked draft. Run the programs, collect your own measurements, verify the environment details and be prepared to explain the design and code during the assignment viva.
+
+
+## Linux Execution Record
+
+**Environment:** Debian GNU/Linux 13 (trixie), Linux 6.18.64 x86_64, GCC 14.2.0, AMD EPYC 9V74, 5 CPUs visible to the process.
+
+### Task 6 – exact expected output
+
+Compiled with `gcc -std=c11 -Wall -Wextra -O2 src/copy.c -o copy`. The input was created as a 10,000-byte file.
+
+```
+buffer     1 bytes: 10001 read() calls
+buffer   512 bytes:    21 read() calls
+buffer  4096 bytes:     4 read() calls
+```
+
+The read counter includes the final read() that returns EOF. The corresponding write() calls were 10,000, 20 and 3.
+
+### Task 7 – verified process output
+
+```
+shell: running job 1
+42
+job 1 exit status 0
+shell: running job 2
+job 2 exit status 3
+```
+
+A separate fork/stdio demonstration redirected output to a file and printed the pending line twice because both the child calling exit(3) and the parent flushed their inherited copies of the pre-fork stdio buffer.
+
+### Task 10 – process/thread results
+
+Five runs of 1,000 process creations (fork + wait) and 1,000 thread creations (pthread_create + join):
+
+| Workload | Median time | Range |
+|---|---:|---:|
+| 1,000 processes | 0.061767 s | 0.042581–0.235695 s |
+| 1,000 threads | 0.049574 s | 0.028945–0.101714 s |
+
+### Evidence limitation
+
+strace was not installed in the sandbox and package indexes were unavailable during setup. No strace output is claimed. Run `strace -c -e read,write ./copy` on a Linux host with strace installed. The recorded runs were performed in the available sandbox after the user authorised execution; they are not represented as measurements from the student's personal device.
