@@ -1,0 +1,15 @@
+$ ./copy
+buffer     1 bytes: 10001 read() calls
+buffer   512 bytes:    20 read() calls
+buffer  4096 bytes:     3 read() calls
+[exit status: 0]
+
+$ wc -c input.bin copy_1.bin copy_512.bin copy_4096.bin
+10001 input.bin
+10001 copy_1.bin
+10001 copy_512.bin
+10001 copy_4096.bin
+40004 total
+
+$ cmp input.bin copy_1.bin && cmp input.bin copy_512.bin && cmp input.bin copy_4096.bin
+all copies byte-identical
