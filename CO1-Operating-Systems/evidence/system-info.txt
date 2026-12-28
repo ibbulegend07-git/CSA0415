@@ -1,0 +1,11 @@
+Date: 28 December 2026 (UTC)
+OS: Debian GNU/Linux 13.5 (trixie)
+Kernel: Linux IBRAHIM 6.18.33.2-microsoft-standard-WSL2 x86_64
+GCC: gcc (Debian 14.2.0-19) 14.2.0
+glibc: 2.41 (Debian 2.41-12+deb13u6)
+strace: 6.13
+Input file size: 10001 bytes
+
+SHA-256:
+copy.c     cb8e8047e8437be3afc8dbd7138906d584a7ae047de1add245c9f50a22cadb7c
+process.c  f79a5e0d1c01b4a866ea2546b1923fe7ce36e046ac4b6af8eb000901be949531
