@@ -1,41 +1,42 @@
-# strace Analysis – Illustrative Reference (Not an Executed Trace)
+# Actual strace Analysis – Debian WSL2
 
-## Status
+## Execution environment
+Genuine capture on the student's HP laptop: Debian GNU/Linux 13.5 (trixie), WSL2 kernel 6.18.33.2-microsoft-standard-WSL2, GCC 14.2.0, glibc 2.41, strace 6.13.
 
-The available Debian sandbox did not have `strace` installed, and package installation could not reach the Debian package repositories. Therefore, this file does **not** contain captured strace output, measured syscall totals, or timing values. It explains the expected program-level pattern so the result can be interpreted correctly when a real trace is collected.
+## Test input and program output
+A 10,001-byte `input.bin` was created and verified. The original `copy.c` source was preserved (SHA-256: `cb8e8047e8437be3afc8dbd7138906d584a7ae047de1add245c9f50a22cadb7c`).
 
-## Command for a real capture
-
-```bash
-strace -c -e trace=read,write ./copy
+```text
+buffer     1 bytes: 10001 read() calls
+buffer   512 bytes:    20 read() calls
+buffer  4096 bytes:     3 read() calls
 ```
 
-For a detailed trace:
+All three output files were 10,001 bytes and byte-identical to the input (cmp exit status 0).
 
-```bash
-strace -o strace-detailed.txt -e trace=read,write,openat,close ./copy
-```
+## Actual interactive TTY strace summary
+Command: `strace -c -e trace=read,write ./copy`
 
-## Expected calls made by the copy loop
+| System call | Calls | Errors | Time (sample PTY run) |
+|---|---:|---:|---:|
+| write | 10,027 | 0 | 0.711555 s |
+| read | 10,028 | 0 | 0.645644 s |
+| **Total** | **20,055** | **0** | **1.357199 s** |
 
-For a 10,000-byte input file, the program uses three buffer sizes. The read counter deliberately includes the final `read()` that returns EOF.
+A separate live terminal screenshot run recorded 10,027 writes and 10,028 reads (20,055 total; 1.390432 s). With stdout redirected, the run recorded 10,025 writes and 10,028 reads because stdout buffering combined the three output lines into one write.
 
-| Buffer size | Data reads | EOF reads | Expected data writes* |
-|---:|---:|---:|---:|
-| 1 byte | 10,000 | 1 | 10,000 |
-| 512 bytes | 20 | 1 | 20 |
-| 4096 bytes | 3 | 1 | 3 |
+## Detailed trace breakdown
+The detailed trace contained 20,072 lines (20,071 syscall lines and the final process-exit line).
 
-*The write counts assume each write completes its requested chunk in one call. A short write or interrupted call can change the actual count.
+- `openat`: 8 calls (2 dynamic-loader opens + 6 program opens)
+- `close`: 8 calls (2 loader closes + 6 program closes)
+- `read`: 10,028 calls = 10,024 successful data reads + 3 EOF reads + 1 loader read of the libc ELF header (832 bytes)
+- `write`: 10,027 calls = 10,024 copied-data writes + 3 line-buffered stdout writes
 
-## Why strace totals can differ
+The program reports 10,024 data reads in total (10,001 + 20 + 3). strace reports four additional reads: three EOF-detection calls returning 0 and one 832-byte dynamic-loader read before main().
 
-- The program-level counts describe the copy loop only.
-- A whole-process strace summary may also include reads performed during dynamic-loader or C-runtime startup.
-- Writes may include terminal output as well as copied file data.
-- The `-c` summary aggregates calls for the complete process, not just one loop iteration.
-- Time and average-time columns depend on the host CPU, kernel, filesystem cache and system load.
+## Process program
+`./process` ran successfully. Job 1 printed `42` and exited with status 0. Job 2 exited with status 3. The parent process exited with status 0.
 
-## Evidence statement
-
-This is an analytical reference, not a substitute for an actual trace. No simulated totals are presented as measured results. To complete the practical evidence, run the command on a Linux system with strace installed and save the unedited terminal output.
+## Evidence
+The original evidence bundle contains the full 20,072-line trace, raw summaries, compiler and environment logs, source hashes, output files, and four genuine terminal screenshots. The text evidence summary is committed in `evidence/ACTUAL_WSL2_RESULTS.md`.
