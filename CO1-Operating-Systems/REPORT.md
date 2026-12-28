@@ -229,3 +229,62 @@ strace -o strace-detailed.txt -e trace=read,write,openat,close ./copy
 ```
 
 This appendix is an analytical reference only. It is not a substitute for a genuine strace capture, and it contains no fabricated timings or syscall totals.
+
+
+---
+
+# Verified WSL2 Practical Execution Evidence (28 December 2026)
+
+The following practical run was completed on the student's HP laptop in Debian GNU/Linux 13 (trixie) under WSL2. The original tested C sources were preserved.
+
+## Environment
+- Debian GNU/Linux 13.5 (trixie)
+- Kernel: Linux 6.18.33.2-microsoft-standard-WSL2, x86_64
+- GCC 14.2.0
+- glibc 2.41
+- strace 6.13
+- Input file: 10,001 bytes
+
+## Source integrity and compilation
+- `src/copy.c` SHA-256: `cb8e8047e8437be3afc8dbd7138906d584a7ae047de1add245c9f50a22cadb7c`
+- `src/process.c` SHA-256: `f79a5e0d1c01b4a866ea2546b1923fe7ce36e046ac4b6af8eb000901be949531`
+- Both compiled using `gcc -std=c11 -Wall -Wextra -O2`; both returned exit status 0.
+
+## Task 6 – copy results
+```text
+buffer     1 bytes: 10001 read() calls
+buffer   512 bytes:    20 read() calls
+buffer  4096 bytes:     3 read() calls
+```
+The program counts successful data reads and excludes the final EOF read. All three output files were 10,001 bytes and byte-identical to the input (all `cmp` checks returned 0).
+
+## Actual strace summary
+Command: `strace -c -e trace=read,write ./copy`
+
+Interactive terminal run:
+```text
+syscall  calls   errors
+write    10027   0
+read     10028   0
+total    20055
+```
+A separate redirected run recorded 10,025 writes, 10,028 reads and 20,053 calls because stdout buffering combined the three printed lines into one write rather than three.
+
+Detailed trace counts:
+- `read`: 10,028 total = 10,024 successful copy-data reads + 3 EOF reads + 1 dynamic-loader read of the libc ELF header (832 bytes).
+- `write`: 10,027 total = 10,024 file-data writes + 3 terminal output writes (39 bytes each).
+- `openat`: 8; `close`: 8.
+- Detailed trace: 20,072 lines including the final process-exit line.
+
+## Task 7 – process output
+```text
+shell: running job 1
+42
+job 1 exit status 0
+shell: running job 2
+job 2 exit status 3
+```
+The parent `./process` exited with status 0.
+
+## Evidence files
+See the `evidence/` folder for environment details, raw summaries, syscall analysis and execution outputs. The full detailed trace and four terminal screenshots are retained in the downloaded evidence bundle supplied with the assignment.
