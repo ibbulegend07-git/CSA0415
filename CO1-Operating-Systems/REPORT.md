@@ -288,3 +288,24 @@ The parent `./process` exited with status 0.
 
 ## Evidence files
 See the `evidence/` folder for environment details, raw summaries, syscall analysis and execution outputs. The full detailed trace and four terminal screenshots are retained in the downloaded evidence bundle supplied with the assignment.
+
+
+## Appendix A – Verified Debian WSL2 Practical Evidence
+
+The practical programs were compiled and executed on the student's HP laptop in Debian GNU/Linux 13.5 (trixie) under WSL2. Environment: Linux 6.18.33.2-microsoft-standard-WSL2 (x86_64), GCC 14.2.0, glibc 2.41, and strace 6.13.
+
+Both original C files were SHA-256 checked and compiled with `gcc -std=c11 -Wall -Wextra -O2` without warnings or errors. The 10,001-byte input was copied using 1-, 512-, and 4096-byte buffers. The program reported 10,001, 20, and 3 successful data-read calls respectively. All output files were 10,001 bytes and byte-identical to the input.
+
+Actual interactive TTY run of `strace -c -e trace=read,write ./copy`:
+
+| System call | Calls | Errors | Time |
+|---|---:|---:|---:|
+| write | 10,027 | 0 | 0.711555 s |
+| read | 10,028 | 0 | 0.645644 s |
+| Total | 20,055 | 0 | 1.357199 s |
+
+The detailed trace contained 20,072 lines: 8 openat calls, 8 close calls, 10,028 read calls, and 10,027 write calls. The read total consists of 10,024 successful copy-loop data reads, three EOF reads, and one 832-byte dynamic-loader read of the libc ELF header. The write total consists of 10,024 copied-data writes and three stdout writes. A redirected-output run produced 10,025 writes because stdout buffering combined the three lines into one write; the read count remained 10,028.
+
+The process program printed 42 for job 1 (exit status 0); job 2 exited with status 3; the parent program exited with status 0.
+
+See [the verified WSL2 evidence summary](evidence/ACTUAL_WSL2_RESULTS.md) for the environment, source hashes, exact results, and trace interpretation. The original raw bundle also contains the full detailed trace, command logs, output files, and four genuine terminal screenshots.
