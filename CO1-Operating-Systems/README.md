@@ -7,6 +7,11 @@
 
 ## Contents
 
+- `Task01/` through `Task12/` – individual task folders with summaries and task evidence where available.
+- [Task 6 folder](Task06/) – source, expected output and buffer timing.
+- [Task 7 folder](Task07/) – process program, output and fork/stdio demonstration.
+- [Task 10 folder](Task10/) – process/thread benchmark and measured results.
+
 - [Complete written report](REPORT.md)
 - [Task 6 – read() / write() source](src/copy.c)
 - [Task 7 – fork() / execlp() / waitpid() source](src/process.c)
