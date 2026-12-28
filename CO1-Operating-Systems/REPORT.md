@@ -205,3 +205,27 @@ Five runs of 1,000 process creations (fork + wait) and 1,000 thread creations (p
 ### Evidence limitation
 
 strace was not installed in the sandbox and package indexes were unavailable during setup. No strace output is claimed. Run `strace -c -e read,write ./copy` on a Linux host with strace installed. The recorded runs were performed in the available sandbox after the user authorised execution; they are not represented as measurements from the student's personal device.
+
+
+## Appendix – strace analysis (illustrative, not an executed trace)
+
+The available Debian sandbox did not have strace installed, and package installation could not reach the Debian package repositories. Therefore, no captured strace output or measured syscall summary is claimed.
+
+For a 10,000-byte input file, the copy loop's expected calls are:
+
+| Buffer size | Data read() calls | Final EOF read() | Expected data write() calls* |
+|---:|---:|---:|---:|
+| 1 byte | 10,000 | 1 | 10,000 |
+| 512 bytes | 20 | 1 | 20 |
+| 4096 bytes | 3 | 1 | 3 |
+
+*Assumes each write completes the requested chunk in one call. Short writes and interruptions can change actual counts. The program counter includes the final EOF read. A whole-process strace summary may also include loader/runtime reads and terminal output writes, so its totals need not equal the copy-loop counters.
+
+To capture actual evidence on a Linux host with strace installed:
+
+```bash
+strace -c -e trace=read,write ./copy
+strace -o strace-detailed.txt -e trace=read,write,openat,close ./copy
+```
+
+This appendix is an analytical reference only. It is not a substitute for a genuine strace capture, and it contains no fabricated timings or syscall totals.
