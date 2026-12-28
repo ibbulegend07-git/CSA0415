@@ -76,7 +76,7 @@ Use `strace -e trace=openat,read,write,close ./program` to inspect file-related 
 
 A system call costs more than an ordinary function call because it crosses the user/kernel privilege boundary, validates arguments and permissions, may switch execution context, and may wait for a device or filesystem. Cost depends on CPU, kernel, cache state and I/O device.
 
-The included C program copies a 10,000-byte file using 1-, 512- and 4096-byte buffers. Expected read-call counts are 10,001, 21 and 4. A 4096-byte buffer is a practical starting point because it sharply reduces read calls with a small memory cost. For hospital backups, benchmark larger sizes such as 64 KiB and 1 MiB too.
+The included C program copies a 10,000-byte file using 1-, 512- and 4096-byte buffers. Expected read-call counts are 10,001, 21 and 4. A 4096-byte buffer is a good choice among the three required sizes because it sharply reduces read calls with little memory cost. In the separate 64 MiB cached-file benchmark, 1 MiB was fastest by median time (0.016385 s), followed by 64 KiB (0.023841 s) and 4 KiB (0.042986 s). Thus 1 MiB was the best measured option in this sandbox test; validate it against the actual backup workload before deployment.
 
 **Alternative – mmap():** mmap() maps file pages into a process's virtual address space. It can avoid explicit read() calls for each refill and may reduce copying. Mapping/unmapping still require system calls and page faults occur on first access. It is not automatically faster; benchmark the target workload.
 
