@@ -1,28 +1,28 @@
-# Execution Evidence – To Be Completed
+# Execution Evidence
 
-Run the programs on your own Linux machine and add genuine screenshots/output here.
+Verified sandbox measurements are in [measurements.md](measurements.md).
 
-## Record the environment
+## Environment used
 
-- Linux distribution and version:
-- Kernel: `uname -r`
-- CPU: `lscpu`
-- GCC: `gcc --version`
+- Debian GNU/Linux 13 (trixie)
+- Linux 6.18.64, x86_64
+- GCC 14.2.0
+- AMD EPYC 9V74; 5 CPUs visible
 
-## Task 6
+These details describe the available execution sandbox, not the student's personal computer.
 
-1. Compile `src/copy.c`.
-2. Create the 10,001-byte input: `dd if=/dev/zero of=input.bin bs=10001 count=1`.
-3. Run the program and capture its output.
-4. Run `strace -c -e read ./copy` if strace is installed.
-5. Record the program's per-copy read counts and explain any extra runtime/loader reads shown by strace.
+## Completed in the sandbox
 
-## Task 10
+- Task 6 program compiled and executed; the 10,000-byte input produced the expected 10,001 / 21 / 4 read-call counts.
+- Task 7 process program compiled and executed; output matched the expected job results.
+- Fork/stdio duplicate-buffer behaviour was compiled and demonstrated.
+- Task 10 process/thread benchmark completed five runs; medians and ranges are recorded in measurements.md.
+- 64 MiB copy timing was measured for 4 KiB, 64 KiB and 1 MiB buffers.
 
-- Run each benchmark at least three times.
-- Record the actual elapsed time and peak memory.
-- Report the median.
-- Record the exact command, host details and background conditions.
-- Compare 1,000 process creations with 1,000 thread creations using the assignment's specified method.
+## Still outstanding
 
-Do not invent timings, compiler versions, screenshots or test results. Add only evidence from your own execution.
+- strace output: strace was not installed and package indexes were unavailable. Run `strace -c -e read,write ./copy` on a Linux machine with strace installed.
+- Add personal-machine screenshots if required by the instructor.
+- Re-run measurements on the student's own Linux machine if faculty requires individual local execution.
+
+No timings, screenshots or strace counts have been fabricated.
